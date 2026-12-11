@@ -227,7 +227,8 @@ export function makeGallery(reduce, renderer) {
     if (input.hand && releasedPhoto && (input.pinch || (input.active && target !== releasedPhoto && releasePoint.distanceToSquared(pointer) > .14**2))) {
       releasedPhoto = null
     }
-    const canHover = input.active && !grabbed && !(input.hand && releasedPhoto)
+    // Chuột không phóng to ảnh khi rê qua nữa, chỉ phóng to khi bấm (xem tap). Tay vẫn rê để chụm cầm ảnh.
+    const canHover = input.hand && input.active && !grabbed && !releasedPhoto
     const hit = canHover ? target : null
     if (!canHover) {
       hovered = null
@@ -253,7 +254,11 @@ export function makeGallery(reduce, renderer) {
 
     root.getWorldQuaternion(facing).invert().multiply(camera.quaternion)
     if (selected) {
-      preview.set(.10, -.14, -5.4).applyQuaternion(camera.quaternion).add(camera.position)
+      // Đặt ảnh phóng to ở chính giữa và lùi xa đủ để lọt khung trên màn hình dọc (điện thoại)
+      const narrow = camera.aspect < 1
+      const halfTan = Math.tan(T.MathUtils.degToRad(camera.fov / 2))
+      const fit = 1.75 / (2 * halfTan * Math.min(camera.aspect, 1) * .78)
+      preview.set(narrow ? 0 : .10, narrow ? 0 : -.14, -Math.max(5.4, fit)).applyQuaternion(camera.quaternion).add(camera.position)
       root.worldToLocal(preview)
     }
 
@@ -281,6 +286,7 @@ export function makeGallery(reduce, renderer) {
 
   return {
     root, update, frame, tap,
+    hit: (camera, x, y) => Boolean(hitTest(camera, x, y)),
     dispose() {
       update([])
       frameModel.dispose()

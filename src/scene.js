@@ -165,7 +165,7 @@ export function createWorld(element, options) {
   }
   let mode='tree', frameId=0, prev=null, time=0, spread=0, floating=0, level=0, pixels=1, burstWidth=1, status='', disposed=false
   const mouse={x:0,y:0,active:false,pinch:false}
-  let activePointer=null
+  let activePointer=null, click=null
   const surface=renderer.domElement
   function coordinates(event) {
     const rect=surface.getBoundingClientRect()
@@ -182,12 +182,22 @@ export function createWorld(element, options) {
       mouse.active=false
       return
     }
+    if(event.pointerType!=='touch') {
+      click={x:event.clientX,y:event.clientY,t:performance.now()}
+      if(gallery.hit(camera,mouse.x,mouse.y))return
+    }
     mouse.pinch=true
   }
   const up=event=>{
     if(event.pointerId!==activePointer)return
     activePointer=null
     mouse.pinch=false
+    // Bấm nhanh không kéo: bấm vào ảnh để phóng to, bấm lại hoặc bấm ra ngoài để thu nhỏ
+    if(click && event.type==='pointerup' && Math.hypot(event.clientX-click.x,event.clientY-click.y)<6 && performance.now()-click.t<450) {
+      coordinates(event)
+      gallery.tap(camera,mouse.x,mouse.y)
+    }
+    click=null
     if(event.pointerType==='touch' || event.type==='pointercancel')mouse.active=false
   }
   const leave=()=>{ mouse.active=false }
