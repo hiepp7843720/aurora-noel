@@ -76,7 +76,7 @@ function App() {
     {revealing&&<>
       <div className="scene-shade" aria-hidden="true"/>
       <header className="topbar">
-        <div className="brand"><div className="brand-icon"><Snowflake size={23} strokeWidth={1.35}/></div><span>Aurora <em>Noël</em></span></div>
+        <div className="brand"><div className="brand-icon"><Snowflake size={23} strokeWidth={1.35}/></div><em>Noël</em></span></div>
       </header>
       <main className="hero">
         <div className="hero-copy">
