@@ -82,7 +82,7 @@ export function Intro({ name, message='', blocked, onUnlock, onReveal, onFinish 
   return <section className={'intro '+(closing?'intro-closing':'')} aria-label="Màn mở đầu Giáng sinh"
     onClick={()=>{if(ready)finish()}}>
     <canvas ref={canvasRef} aria-hidden="true"/>
-    <div className="intro-brand"><Snowflake size={18}/> AURORA NOËL</div>
+    <div className="intro-brand"><Snowflake size={18}/>NOËL</div>
     <button className="intro-skip" onClick={event=>{event.stopPropagation();finish(true)}}>Bỏ qua <ChevronRight size={15}/></button>
     <div className="intro-copy">
       <Snowflake className="intro-flake" size={36} strokeWidth={.8} aria-hidden="true"/>
