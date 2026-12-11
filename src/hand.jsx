@@ -125,17 +125,17 @@ export function HandController({ currentHand, onStatus }) {
       currentHand.current=idleHand
     }
   },[currentHand,onStatus])
-  const message={loading:'手势引擎加载中',ready:'手势识别中',error:'摄像头不可用',local:'需网址访问'}[status]
+  const message={loading:'Đang tải nhận diện tay',ready:'Đang nhận diện cử chỉ',error:'Không mở được camera',local:'Cần mở bằng địa chỉ web'}[status]
   return <>
     <span className="hand-cursor" ref={ring} aria-hidden="true" />
-    <aside className="hand-preview" aria-label="手势摄像头">
+    <aside className="hand-preview" aria-label="Camera cử chỉ tay">
       <div className="camera-feed" hidden={!expanded}>
         <video ref={videoRef} muted autoPlay playsInline />
         <canvas ref={canvasRef} />
         <span className={'camera-message '+status}>{message}</span>
       </div>
       <button type="button" className="camera-toggle" onClick={()=>setExpanded(v=>!v)} aria-expanded={expanded}>
-        <Camera size={14}/>{expanded?'收起画面':message}{expanded?<ChevronDown size={13}/>:<ChevronUp size={13}/>}
+        <Camera size={14}/>{expanded?'Thu gọn':message}{expanded?<ChevronDown size={13}/>:<ChevronUp size={13}/>}
       </button>
     </aside>
   </>

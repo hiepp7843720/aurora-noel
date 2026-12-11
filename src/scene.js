@@ -117,7 +117,7 @@ export function createWorld(element, options) {
   renderer.toneMapping=T.ACESFilmicToneMapping
   renderer.toneMappingExposure=1.12
   renderer.domElement.setAttribute('role','img')
-  renderer.domElement.setAttribute('aria-label','极光与星雪中的三维圣诞树，拖动旋转，滚动缩放')
+  renderer.domElement.setAttribute('aria-label','Cây thông Noel 3D dưới cực quang và tuyết rơi')
   element.append(renderer.domElement)
   const scene=new T.Scene()
   scene.fog=new T.Fog('#142b3b',37,72)
