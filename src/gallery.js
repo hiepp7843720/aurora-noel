@@ -258,7 +258,12 @@ export function makeGallery(reduce, renderer) {
       const narrow = camera.aspect < 1
       const halfTan = Math.tan(T.MathUtils.degToRad(camera.fov / 2))
       const fit = 1.75 / (2 * halfTan * Math.min(camera.aspect, 1) * .78)
-      preview.set(narrow ? 0 : .10, narrow ? 0 : -.14, -Math.max(5.4, fit)).applyQuaternion(camera.quaternion).add(camera.position)
+      // Bù cho phần dời khung cảnh (setViewOffset) để ảnh luôn nằm đúng giữa màn hình
+      const d = narrow ? Math.max(5.4, fit) : 5.4
+      const v = camera.view && camera.view.enabled ? camera.view : null
+      const ndcX = v ? 2 * v.offsetX / v.fullWidth : 0
+      const ndcY = v ? -2 * v.offsetY / v.fullHeight : 0
+      preview.set(ndcX * d * halfTan * camera.aspect, ndcY * d * halfTan, -d).applyQuaternion(camera.quaternion).add(camera.position)
       root.worldToLocal(preview)
     }
 
